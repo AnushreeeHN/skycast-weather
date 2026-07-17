@@ -1,0 +1,236 @@
+:root {
+  --bg-dark: #0f1220;
+  --bg-panel: rgba(255, 255, 255, 0.06);
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --accent-a: #ff9d6c;
+  --accent-b: #6cc9ff;
+  --text-main: #f4f4f8;
+  --text-dim: #a3a7bd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #1c2140, #0f1220 60%);
+  color: var(--text-main);
+  padding: 2rem 1rem 4rem;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.app-header h1 {
+  font-size: 2.75rem;
+  margin: 0 0 1.5rem;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.search-form {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+#city-input {
+  flex: 1;
+  padding: 0.9rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-panel);
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+#city-input:focus {
+  outline: none;
+  border-color: var(--accent-b);
+}
+
+.search-form button {
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+  color: #0f1220;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.search-form button:hover {
+  transform: scale(1.04);
+}
+
+.error-msg {
+  margin-top: 0.75rem;
+  color: #ff7676;
+  font-weight: 600;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.spinner {
+  width: 46px;
+  height: 46px;
+  margin: 3rem auto;
+  border-radius: 50%;
+  border: 4px solid var(--accent-b);
+  border-top-color: transparent;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.weather-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.location-block {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.location-block h2 {
+  font-size: 2rem;
+  margin: 0 0 0.25rem;
+}
+
+.location-block p {
+  margin: 0.15rem 0;
+  color: var(--text-dim);
+}
+
+.headline-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.headline-block img {
+  width: 96px;
+  height: 96px;
+}
+
+.temp-block p {
+  margin: 0.2rem 0;
+}
+
+#temp-now {
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#condition-text {
+  font-size: 1.1rem;
+  color: var(--text-dim);
+}
+
+#feels-like {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.stat-tile {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-soft);
+  border-radius: 1rem;
+  padding: 1rem 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.stat-tile:hover {
+  transform: translateY(-3px);
+}
+
+.stat-tile h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--accent-b);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-tile p {
+  margin: 0.2rem 0;
+  font-size: 0.95rem;
+}
+
+.bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-b), var(--accent-a));
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+.bar-fill.uv {
+  background: linear-gradient(90deg, #6cc9ff, #ffe66c, #ff6c6c);
+}
+
+footer {
+  text-align: center;
+  margin-top: 2.5rem;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .app-header h1 {
+    font-size: 2.1rem;
+  }
+  #temp-now {
+    font-size: 2.6rem;
+  }
+  .headline-block {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

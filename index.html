@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast — Weather Now</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>SkyCast <span>🌤️</span></h1>
+      <form id="search-form" class="search-form" autocomplete="off">
+        <input
+          type="text"
+          id="city-input"
+          placeholder="Enter a city..."
+          required
+        />
+        <button type="submit">Search</button>
+      </form>
+      <p id="error-msg" class="error-msg hidden"></p>
+    </header>
+
+    <main>
+      <div id="spinner" class="spinner hidden"></div>
+
+      <section id="weather-card" class="weather-card hidden">
+        <div class="location-block">
+          <h2 id="city-name">--</h2>
+          <p id="region-country">--</p>
+          <p id="local-time">--</p>
+        </div>
+
+        <div class="headline-block">
+          <img id="condition-icon" src="" alt="weather icon" />
+          <div class="temp-block">
+            <p id="temp-now">--°C</p>
+            <p id="condition-text">--</p>
+            <p id="feels-like">Feels like --°C</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <h3>Wind</h3>
+            <p id="wind-speed">-- km/h</p>
+            <p id="wind-dir">Direction: --</p>
+            <p id="wind-gust">Gust: --</p>
+          </div>
+
+          <div class="stat-tile">
+            <h3>Humidity</h3>
+            <p id="humidity-val">--%</p>
+            <div class="bar-track">
+              <div id="humidity-bar" class="bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="stat-tile">
+            <h3>Precipitation</h3>
+            <p id="precip-mm">-- mm</p>
+          </div>
+
+          <div class="stat-tile">
+            <h3>Pressure</h3>
+            <p id="pressure-val">-- mb</p>
+          </div>
+
+          <div class="stat-tile">
+            <h3>Visibility</h3>
+            <p id="visibility-val">-- km</p>
+          </div>
+
+          <div class="stat-tile">
+            <h3>UV Index</h3>
+            <p id="uv-val">--</p>
+            <div class="bar-track">
+              <div id="uv-bar" class="bar-fill uv"></div>
+            </div>
+          </div>
+
+          <div class="stat-tile">
+            <h3>Cloud Cover</h3>
+            <p id="cloud-val">--%</p>
+          </div>
+
+          <div class="stat-tile">
+            <h3>Last Updated</h3>
+            <p id="updated-val">--</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Powered by WeatherAPI.com</p>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
